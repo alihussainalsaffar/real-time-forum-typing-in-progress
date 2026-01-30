@@ -1,0 +1,28 @@
+.auth-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+}
+
+.auth-centered #main-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-centered .view {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-centered .auth-container { margin: 0; }
+
+.auth-brand {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--orange);
+    text-align: center;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}

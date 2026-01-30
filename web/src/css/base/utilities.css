@@ -1,0 +1,4 @@
+.hidden { display: none !important; }
+.view { width: 100%; }
+.fade-item { opacity: 0; transition: opacity 0.5s ease; }
+.fade-item.visible { opacity: 1; }

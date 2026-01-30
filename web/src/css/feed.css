@@ -1,0 +1,25 @@
+.post-card {
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.post-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+}
+
+.post-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.post-categories span {
+    background: rgba(255, 122, 24, 0.15);
+    color: var(--orange);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}

@@ -1,0 +1,15 @@
+:root {
+    --bg: #0b0f14;
+    --panel: #101823;
+    --panel-2: #0e1520;
+    --border: rgba(255, 255, 255, 0.10);
+    --text: rgba(255, 255, 255, 0.90);
+    --muted: rgba(255, 255, 255, 0.65);
+    --orange: #ff7a18;
+    --orange-2: #ff9a3c;
+    --danger: #ff4d4f;
+    --success: #2ecc71;
+    --r: 14px;
+    --r-sm: 10px;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}

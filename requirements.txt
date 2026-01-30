@@ -1,0 +1,6 @@
+Go 1.24+
+GCC/MinGW (required for go-sqlite3)
+github.com/mattn/go-sqlite3 v1.14.33
+github.com/gorilla/websocket v1.5.3
+golang.org/x/crypto v0.46.0
+github.com/gofrs/uuid v4.4.0+incompatible

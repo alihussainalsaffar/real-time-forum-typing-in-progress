@@ -1,0 +1,42 @@
+.auth-container,
+.form-container {
+    max-width: 400px;
+    margin: 1.3rem auto;
+    padding: 28px 26px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-container form { display: flex; flex-direction: column; gap: 16px; }
+.auth-container input, .auth-container select { width: 90%; margin-bottom: 0; }
+
+.auth-row { display: flex; gap: 14px; }
+.auth-row input { margin-bottom: 0; }
+
+.auth-container button[type="submit"] { margin-top: 10px; align-self: flex-start; }
+
+.auth-container p {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.auth-container a {
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.auth-container a:hover { color: var(--orange-2); text-decoration: underline; }
+
+@media (max-width: 480px) {
+    .auth-container { padding: 22px 18px; }
+    .auth-row { flex-direction: column; }
+}

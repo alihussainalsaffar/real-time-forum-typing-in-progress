@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Forum</title>
+
+    <!-- Assets -->
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/css/base.css">
+    <link rel="stylesheet" href="/src/css/layout.css">
+    <link rel="stylesheet" href="/src/css/components.css">
+    <link rel="stylesheet" href="/src/css/auth.css">
+    <link rel="stylesheet" href="/src/css/feed.css">
+    <link rel="stylesheet" href="/src/css/post.css">
+    <link rel="stylesheet" href="/src/css/chat.css">
+    <link rel="stylesheet" href="/src/css/online.css">
+    <link rel="stylesheet" href="/src/css/notifications.css">
+    <link rel="stylesheet" href="/src/css/error.css">
+</head>
+
+<body>
+    <!-- Launch Screen -->
+    <div id="launch-screen">
+        <div class="launch-content">
+            <h1 style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;">
+                <img src="/assets/favicon.png" alt="Logo" style="width:80px;height:80px;">
+                RT Forum
+            </h1>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Ambient Background -->
+    <ul class="bg-circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <div id="app">
+        <!-- Header / Nav -->
+        <header id="main-header" class="navbar hidden">
+            <div class="header-content">
+                <div class="brand" style="display:flex;align-items:center;gap:10px;">
+                    <img src="/assets/favicon.png" alt="Logo" style="width:32px;height:32px;">
+                    RT Forum
+                </div>
+                <nav>
+                    <span id="user-display"></span>
+                    <button id="nav-feed">Feed</button>
+                    <button id="nav-create">Create Post</button>
+                    <button id="nav-logout" class="btn-danger">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="container">
+            <!-- Online Users Sidebar -->
+            <aside id="online-sidebar" class="hidden">
+                <h2>Online</h2>
+                <div id="online-users-panel" class="online-panel card">
+                    <div class="online-header">
+
+                        <span id="online-users-count" class="online-count">0</span>
+                    </div>
+                    <div id="online-users-list" class="online-list"></div>
+                    <div id="online-users-empty" class="online-empty hidden">No users online.</div>
+                    <div id="online-users-guest" class="online-empty">Log in to see online users.</div>
+                </div>
+            </aside>
+
+            <main id="main-content">
+                <!-- Login View -->
+                <div id="login-view" class="view hidden">
+                    <div class="auth-container card">
+                        <h1 class="auth-brand"
+                            style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                            <img src="/assets/favicon.png" alt="Logo" style="width:64px;height:64px;">
+                            RT Forum
+                        </h1>
+                        <h2>Login</h2>
+                        <form id="login-form">
+                            <input type="text" id="login-identifier" class="input" placeholder="Email or Nickname"
+                                required>
+                            <input type="password" id="login-password" class="input" placeholder="Password" required>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                        <p>Don't have an account? <a href="#" id="link-register">Register</a></p>
+                        <div id="login-error" class="error hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Register View -->
+                <div id="register-view" class="view hidden">
+                    <div class="auth-container card">
+                        <h1 class="auth-brand"
+                            style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                            <img src="/assets/favicon.png" alt="Logo" style="width:64px;height:64px;">
+                            RT Forum
+                        </h1>
+                        <h2>Register</h2>
+                        <form id="register-form">
+                            <input type="text" id="reg-nickname" class="input" placeholder="Nickname" required>
+                            <input type="number" id="reg-age" class="input" placeholder="Age" required>
+                            <select style="width:99%;" id="reg-gender" class="input" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                            <div style="width:99%;" class="auth-row">
+                                <input type="text" id="reg-firstname" class="input" placeholder="First Name" required>
+                                <input type="text" id="reg-lastname" class="input" placeholder="Last Name" required>
+                            </div>
+                            <input type="email" id="reg-email" class="input" placeholder="Email" required>
+                            <input type="password" id="reg-password" class="input" placeholder="Password" required>
+                            <input type="password" id="reg-confirm-password" class="input"
+                                placeholder="Confirm Password" required>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                        <p>Already have an account? <a href="#" id="link-login">Login</a></p>
+                        <div id="register-error" class="error hidden"></div>
+                    </div>
+                </div>
+
+                <!-- 404 View -->
+                <div id="not-found-view" class="view hidden centered-message">
+                    <div class="card" style="text-align:center;padding:40px;">
+                        <h2 style="text-align:center;font-size:2rem;margin-bottom:10px;">404</h2>
+                        <p style="color:var(--muted);margin-bottom:20px;">Page not found</p>
+                        <button onclick="window.history.back()" class="btn secondary">Go Back</button>
+                    </div>
+                </div>
+
+                <!-- 500 View -->
+                <div id="error-500-view" class="view hidden centered-message">
+                    <div class="card" style="text-align:center;padding:40px;">
+                        <h2 style="text-align:center;font-size:2rem;margin-bottom:10px;color:var(--danger);">500</h2>
+                        <p style="color:var(--muted);margin-bottom:20px;">Internal Server Error</p>
+                        <p style="margin-bottom:20px;">Something went wrong on our end. Please try again later.</p>
+                        <button onclick="location.reload()" class="btn btn-primary">Try Again</button>
+                    </div>
+                </div>
+
+                <!-- Feed View -->
+                <div id="feed-view" class="view hidden">
+                    <div class="feed-header"
+                        style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                        <h2>Latest Posts</h2>
+                        <div id="feed-filters">
+                            <select id="category-filter" class="input" style="padding:8px;width:auto;">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="posts-container"></div>
+                    <button id="btn-load-more" class="btn secondary" style="width:100%">Load More</button>
+                </div>
+
+                <!-- Create Post View -->
+                <div id="create-post-view" class="view hidden">
+                    <div class="create-post-header">
+                        <h2>Create New Post</h2>
+                        <button id="btn-create-back-home" class="text-btn">Back to Feed</button>
+                    </div>
+                    <div class="form-container card">
+                        <form id="create-post-form">
+                            <input type="text" id="post-title" class="input" placeholder="Title" required>
+                            <textarea id="post-content" class="input" placeholder="Content" rows="10"
+                                required></textarea>
+                            <h4 class="form-section-title">Pick Categories</h4>
+                            <div id="post-categories" class="categories-grid"></div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Publish</button>
+                            </div>
+                            <div id="create-post-error" class="error hidden"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Post Detail View -->
+                <div id="post-detail-view" class="view hidden">
+                    <div class="post-detail-header">
+                        <h2>Post Details</h2>
+                        <button id="btn-back-feed" class="text-btn">Back to Feed</button>
+                    </div>
+                    <article id="single-post-content" class="card post-article"></article>
+                    <section class="comments-section card">
+                        <h4
+                            style="margin-top:0;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+                            Comments
+                        </h4>
+                        <div id="comments-container"></div>
+                        <form id="create-comment-form" style="margin-top:20px;">
+                            <textarea id="comment-content" class="input" placeholder="Write a comment..." rows="3"
+                                required></textarea>
+                            <button type="submit" class="btn btn-primary">Post Comment</button>
+                        </form>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Chat Sidebar -->
+            <aside id="chat-sidebar" class="hidden">
+                <div class="sidebar-title" style="margin-bottom:2.2rem;display:flex;align-items:center;height:38px;">
+                    <h2>Chat</h2>
+                </div>
+                <div class="card chat-card">
+                    <div id="chat-list-view" class="chat-view">
+                        <div class="chat-start">
+                            <input id="chat-start-nickname" class="input" placeholder="Search by nickname">
+                            <button id="chat-start-btn" class="btn btn-primary" type="button">Start</button>
+                        </div>
+                        
+                        <div id="chat-search-results" class="chat-search-results hidden"></div>
+                        <div id="chat-list" class="chat-list">
+                                                    <div id="chat-list-empty" class="chat-empty">No chats yet.</div>
+
+                        </div>
+                    </div>
+                    <div id="chat-thread-view" class="chat-view hidden">
+                        <div class="chat-header">
+                            <button id="chat-back-btn" class="chat-back" type="button">Back</button>
+                            <div id="chat-active-name">Chat</div>
+                        </div>
+                        <div id="chat-messages" class="chat-messages"></div>
+                        <!-- FUNCTION: chat-typing-indicator
+                             PURPOSE: Hosts the live typing indicator UI for the active chat.
+                             INPUT: WS-driven DOM updates from client typing handlers.
+                             OUTPUT: Visible typing animation with nickname. -->
+                        <div id="chat-typing" class="chat-typing hidden" aria-live="polite"></div>
+                        <form id="chat-form" class="chat-form">
+                            <textarea id="chat-input" class="input" placeholder="Write a message..."
+                                rows="2"></textarea>
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Toasts -->
+        <div id="toast" class="toast">
+            <div id="toast-message" class="alert"></div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="notification-stack" class="notification-stack"></div>
+    </div>
+
+    <!-- App Scripts -->
+    <script type="module" src="/src/js/app.js?v=11"></script>
+</body>
+
+</html>

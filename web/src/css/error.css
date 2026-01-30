@@ -1,0 +1,36 @@
+/* Error Pages Styles */
+#not-found-view .card,
+#error-500-view .card {
+    width: 100%;
+    max-width: 800px;
+    /* Increased width */
+    min-height: 500px;
+    /* Increased height */
+    padding: 60px;
+    /* Increased padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#not-found-view h2,
+#error-500-view h2 {
+    font-size: 4rem;
+    /* Larger Title */
+    margin-bottom: 20px;
+}
+
+#not-found-view p,
+#error-500-view p {
+    font-size: 1.5rem;
+    /* Larger Text */
+    margin-bottom: 30px;
+}
+
+#not-found-view button,
+#error-500-view button {
+    padding: 16px 32px;
+    /* Larger Button */
+    font-size: 1.2rem;
+}

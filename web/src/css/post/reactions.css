@@ -1,0 +1,51 @@
+.reaction-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.reaction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.reaction-btn .reaction-count {
+    display: inline-block;
+    min-width: 22px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+}
+
+.reaction-btn.like.active {
+    border-color: rgba(255, 122, 24, 0.6);
+    background: rgba(255, 122, 24, 0.15);
+    color: var(--orange);
+}
+
+.reaction-btn.like.active .reaction-count {
+    background: rgba(255, 122, 24, 0.25);
+}
+
+.reaction-btn.dislike.active {
+    border-color: rgba(255, 77, 79, 0.6);
+    background: rgba(255, 77, 79, 0.12);
+    color: #ffd6d6;
+}
+
+.reaction-btn.dislike.active .reaction-count {
+    background: rgba(255, 77, 79, 0.25);
+}
+
+.post-reaction-slot { margin: 12px 0 6px; }
+.comment-item .reaction-bar { margin-top: 10px; }
