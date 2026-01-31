@@ -7,12 +7,13 @@ import { els } from './elements.js';
 import { chatState } from './state.js';
 import { throttle } from './utils.js';
 
-const OUTBOUND_THROTTLE_MS = 1200;
-const OUTBOUND_IDLE_MS = 1800;
+const OUTBOUND_THROTTLE_MS = 300;
+const OUTBOUND_IDLE_MS = 700;
 const INBOUND_HIDE_MS = 2200;
 
 let outboundIdleTimer = null;
 let outboundActive = false;
+let outboundSuppressed = false;
 
 let inboundTimer = null;
 let inboundActive = false;
@@ -22,6 +23,7 @@ let inboundActive = false;
 // INPUT: none (reads chatState.activeUserId/chatState.activeChatId).
 // OUTPUT: none.
 function sendTypingStart() {
+    if (outboundSuppressed) return;
     if (!chatState.activeUserId || !chatState.activeChatId) return;
     if (!wsClient) return;
     wsClient.send('typing', { to: chatState.activeUserId, chat_id: chatState.activeChatId });
@@ -117,6 +119,7 @@ export function bindTypingInput() {
             }
             return;
         }
+        outboundSuppressed = false;
         throttledTypingStart();
         scheduleOutboundIdleStop();
     });
@@ -135,6 +138,7 @@ export function stopTypingOutbound() {
         outboundIdleTimer = null;
     }
     if (outboundActive) sendTypingStop();
+    outboundSuppressed = true;
 }
 
 // FUNCTION: handleTyping

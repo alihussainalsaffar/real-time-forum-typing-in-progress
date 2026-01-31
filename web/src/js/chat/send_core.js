@@ -17,6 +17,8 @@ export function sendMessage() {
     const text = (input.value || '').trim();
     if (!text) return;
 
+    stopTypingOutbound();
+
     const clientId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
     const user = Store.getState().user || {};
     const temp = {
@@ -33,7 +35,6 @@ export function sendMessage() {
     renderMessages();
     input.value = '';
     scrollMessagesToBottom();
-    stopTypingOutbound();
     chatState.pendingByClientId[clientId] = temp;
     sendMessageHttp(text, clientId);
 }

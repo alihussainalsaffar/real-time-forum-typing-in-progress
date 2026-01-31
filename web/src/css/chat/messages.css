@@ -38,7 +38,12 @@
     border-color: rgba(255, 122, 24, 0.45);
 }
 
-.chat-body { white-space: pre-wrap; line-height: 1.4; }
+.chat-body {
+    white-space: pre-wrap;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
 .chat-bubble .chat-meta { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
 
 /* FUNCTION: typing-indicator-styles
