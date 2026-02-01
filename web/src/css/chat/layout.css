@@ -19,7 +19,13 @@
 }
 
 @media (max-width: 980px) {
-    .chat-card { height: auto; min-height: 420px; }
+    /* Constrain height on smaller screens so the messages area can scroll */
+    .chat-card {
+        height: calc(100vh - 220px);
+        min-height: 420px;
+        max-height: calc(100vh - 140px);
+        overflow: hidden;
+    }
 }
 
 .chat-view {

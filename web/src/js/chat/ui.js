@@ -50,7 +50,7 @@ export function bindUI() {
     const msgs = els.chatMessages();
     if (msgs) {
         // Debounce prevents repeated loads while the user is still scrolling.
-        msgs.addEventListener('scroll', debounce(handleScrollLoad, 150));
+        msgs.addEventListener('scroll', debounce(handleScrollLoad, 150), { passive: true });
     }
 }
 
